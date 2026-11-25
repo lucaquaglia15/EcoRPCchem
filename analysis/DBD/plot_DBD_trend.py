@@ -15,10 +15,16 @@ def main():
     #15/10/2026 -> Dry air + glass (2 mm) + single barrier discharge -> scan with small voltage steps
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"
     #20/10/2026 -> Dry Ar + glass (2mm) + single barrier discharge, measurements at different Ar flows and without flow
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass/"
+    #21/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_21_10_single_barrier_bakelite/"
+    #22/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/"
+    #22/10/2026 -> Dry Ar + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_22_10_500um_single_barrier_bakelite/"
 
     #Values will be taken from output .json file
     voltages = []

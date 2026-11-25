@@ -14,11 +14,6 @@ def open_files(dataPathC1,dataPathC2,dataPathF1,dataPathF2,timeShift,ampShift):
 
     print(dataPathC1)
 
-    #exC1 = dataPath + "C1-500-ar-12-slm-00000.csv"
-    #exC2 = dataPath + "C2-500-ar-12-slm-00000.csv"
-    #exF1 = dataPath + "F1-500-ar-12-slm-00000.csv"
-    #exF2 = dataPath + "F2-500-ar-12-slm-00000.csv"
-
     #Load waveform
     C1 = pd.read_csv(dataPathC1, delimiter = ',',index_col=0,skiprows=5)
     C1.columns = ["Amplitude"]
@@ -169,7 +164,81 @@ def main():
         for h, label in zip(handles, labels)
     ]
 
+    #All Q-V plots in the same graph
     ax.legend(handles=custom_handles)
+
+    #Open the different flows output .json files and plot
+    #Values will be taken from output .json file
+    flows = ["2","5","10"] #Dry Ar 20/10/2026
+    marker = ["v","o","x"]
+    color = ["green","red","blue"]
+
+    fig, ax = plt.subplots()
+    fig1, ax1 = plt.subplots()
+
+    for el,flow in enumerate(flows):
+
+        path = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_" + flow + "_slm_20_10_single_barries_glass/"
+
+        #Lists are defined in each loop iteration -> one list per flow
+        voltages = []
+        areas = []
+        cap_m1 = [] #first slope
+        cap_m2 = [] #second slope
+        cap_m3 = [] #third slope
+        cap_m4 = [] #fourt slope
+
+        with open(path+'output.json') as f:
+            outputData = json.load(f)
+
+        #key   = string with voltage (+ some other values which will be stripped out)
+        #value = dictionary with all the parameter for the given voltage value
+        for voltage, parameter in outputData.items():
+            #Append voltages
+            volt, sep, tail = voltage.partition('-')
+            voltages.append(float(str(volt)))
+    
+            #Extract other parameters, such as the area, slopes and everything else
+            for par,value in parameter.items():
+                m1 = value["m1"]
+                cap_m1.append(m1)
+                m2 = value["m2"]
+                cap_m2.append(m2)
+                m3 = value["m3"]
+                cap_m3.append(m3)
+                m4 = value["m4"]
+                cap_m4.append(m4)
+    
+                #area is in microJ -> divide by 1000 to get mJ
+                area = value["area"]
+                areas.append(float(area)/1000.)
+
+            ax.plot(voltages, areas,marker[el],color=color[el],label="Q-V plot area vs voltage " + flow + " slm")
+            ax.set_xlabel('Peak-to-peak voltage [V]')
+            ax.set_ylabel('Energy [mJ]')
+            ax.grid(linestyle = '--', color = 'lightgrey')
+            ax.legend()
+
+            legend_elements = [Line2D([0], [0], marker='o', color='green', label=r"Slope m1 C$_{cell}$ + C$_{s}$", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='o', color='red', label=r"Slope m2 $\zeta _{d}$ + C$_{s}$", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='o', color='blue', label=r"Slope m3 C$_{cell}$ + C$_{s}$", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='o', color='black', label=r"Slope m4 $\zeta _{d}$ + C$_{s}$", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='v', color='black', label="2 slm", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='o', color='black', label="5 slm", markersize=5,ls = ''),
+                               Line2D([0], [0], marker='x', color='black', label="10 slm", markersize=5,ls = '')]
+
+            ax1.plot(voltages, cap_m1,marker[el],color="green",label=r"Slope m1 C$_{cell}$ + C$_{s}$")
+            ax1.plot(voltages, cap_m2,marker[el],color="red",label=r"Slope m2 $\zeta _{d}$ + C$_{s}$")
+            ax1.plot(voltages, cap_m3,marker[el],color="blue",label=r"Slope m3 C$_{cell}$ + C$_{s}$")
+            ax1.plot(voltages, cap_m4,marker[el],color="black",label=r"Slope m4 $\zeta _{d}$ + C$_{s}$")
+            ax1.set_xlabel('Peak-to-peak voltage [V]')
+            ax1.set_ylabel('Slopes [F]')
+            ax1.grid(linestyle = '--', color = 'lightgrey')
+            ax1.legend(handles=legend_elements)
+
+            
+
+    
     plt.show()
 
 if __name__ == "__main__":

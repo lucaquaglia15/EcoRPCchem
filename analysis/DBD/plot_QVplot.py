@@ -14,15 +14,22 @@ def open_files(dataPath,timeShift,ampShift):
     print(dataPath)
 
     #Open an example file and plot
-    #exC1 = dataPath + "C1-20000-air-00000.csv"
-    #exC2 = dataPath + "C2-20000-air-00000.csv"
-    #exF1 = dataPath + "F1-20000-air-00000.csv"
-    #exF2 = dataPath + "F2-20000-air-00000.csv"
+    exC1 = dataPath + "C1-13000-air-00000.csv"
+    exC2 = dataPath + "C2-13000-air-00000.csv"
+    exF1 = dataPath + "F1-13000-air-00000.csv"
+    exF2 = dataPath + "F2-13000-air-00000.csv"
 
-    exC1 = dataPath + "C1-3500-ar-10-slm-00000.csv"
-    exC2 = dataPath + "C2-3500-ar-10-slm-00000.csv"
-    exF1 = dataPath + "F1-3500-ar-10-slm-00000.csv"
-    exF2 = dataPath + "F2-3500-ar-10-slm-00000.csv"
+    #exC1 = dataPath + "C1-3500-ar-5-slm-00000.csv"
+    #exC2 = dataPath + "C2-3500-ar-5-slm-00000.csv"
+    #exF1 = dataPath + "F1-3500-ar-5-slm-00000.csv"
+    #exF2 = dataPath + "F2-3500-ar-5-slm-00000.csv"
+
+    #exC1 = dataPath + "C1-3500-ar-2-slm-28rh-00000.csv"
+    #exC2 = dataPath + "C2-3500-ar-2-slm-28rh-00000.csv"
+    #exF1 = dataPath + "F1-3500-ar-2-slm-28rh-00000.csv"
+    #exF2 = dataPath + "F2-3500-ar-2-slm-28rh-00000.csv"
+
+    #data/DBD setup/dry_Ar_5_slm_26_10_single_barrier_new_bakelite/C2-3800-ar-5-slm-00000.csv
 
     #Load waveform
     C1 = pd.read_csv(exC1, delimiter = ',',index_col=0,skiprows=5)
@@ -47,21 +54,77 @@ def open_files(dataPath,timeShift,ampShift):
     F2.index.names = ["Time"]
 
     #Older data only 
-    if ampShift and dataPath != "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
-        C1["Amplitude"] = C1["Amplitude"]+50
-        F1["Amplitude"] = F1["Amplitude"]+50
-    
-    elif ampShift and dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
+    """
+    elif ampShift and (dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"
+                       or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/"):
         C1["Amplitude"] = C1["Amplitude"]+50
         C2["Amplitude"] = C2["Amplitude"]-(0.0002941/2) #0.00044567/2
         F1["Amplitude"] = F1["Amplitude"]+50
         F2["Amplitude"] = F2["Amplitude"]-(0.0002941/2) #0.00044567/2)
 
-    #if timeShift and dataPath != "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
     if timeShift and dataPath != "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
         #New values with offset correction
-        C2.index = C2.index + 1.003e-05
-        F2.index = F2.index + 1.003e-05
+        if dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/":
+            C2.index = C2.index - 2.222e-05
+            F2.index = F2.index - 2.222e-05
+        else:
+            C2.index = C2.index + 1.003e-05
+            F2.index = F2.index + 1.003e-05
+    """
+
+    #There is always a 50 V offest on CH1
+    if ampShift:
+        C1["Amplitude"] = C1["Amplitude"]+50
+        F1["Amplitude"] = F1["Amplitude"]+50
+        #In specific cases there is also an offset on CH2
+        if dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_23_10_old_bakelite_capacitance/":
+            C2["Amplitude"] = C2["Amplitude"]+0.006425
+            F2["Amplitude"] = F2["Amplitude"]+0.006425
+        elif (dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_old_bakelite/"):
+            C2["Amplitude"] = C2["Amplitude"]-(0.0002941/2)
+            F2["Amplitude"] = F2["Amplitude"]-(0.0002941/2) 
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_26_10_500um_single_barrier_new_bakelite/":
+            C2["Amplitude"] = C2["Amplitude"]+0.000229
+            F2["Amplitude"] = F2["Amplitude"]+0.000229
+        elif (dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barrier_glass/" 
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barrier_glass/"
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barrier_glass/"
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass"):
+            C2["Amplitude"] = C2["Amplitude"]-0.000053
+            F2["Amplitude"] = F2["Amplitude"]-0.000053
+
+
+    #Time offset is not always present  
+    if timeShift:
+        if (dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_02_10_single_barrier_glass/" 
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_06_10_single_barrier_glass/"):
+            C2.index = C2.index + 1.003e-05 
+            F2.index = F2.index + 1.003e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_old_bakelite/":
+            C2.index = C2.index - 1.003e-05 
+            F2.index = F2.index - 1.003e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_21_10_single_barrier_old_bakelite/":
+            C2.index = C2.index - 0.903e-05 
+            F2.index = F2.index - 0.903e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_23_10_old_bakelite_capacitance/":
+            C2.index = C2.index - 8.53e-05
+            F2.index = F2.index - 8.53e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_23_10_new_bakelite_capacitance/":
+            C2.index = C2.index - 11.06e-05
+            F2.index = F2.index - 11.06e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_26_10_glass_capacitance/":
+            C2.index = C2.index - 0.64e-05
+            F2.index = F2.index - 0.64e-05
+        elif dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_26_10_500um_single_barrier_new_bakelite/":
+            C2.index = C2.index - 2.329e-05
+            F2.index = F2.index - 2.329e-05
+        elif (dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barrier_glass/" 
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barrier_glass/"
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barrier_glass/"
+            or dataPath == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass"):
+            C2.index = C2.index + 0.808e-05
+            F2.index = F2.index + 0.808e-05
 
     return C1, C2, F1, F2
 
@@ -137,20 +200,49 @@ def main():
     #when triggering on "single" -> the average was calculated on the single trigger hence it was the same 
     #as the "pure" channel data
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_30_09_single_barrier_glass/"
+    
     #01/10/2026 -> Dry air + glass (2 mm) + single barrier discharge
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_01_10_single_barrier_glass/"
+    
     #02/10/2026 -> Dry air + glass (2 mm) + single barrier discharge
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_02_10_single_barrier_glass/"
+    
     #06/10/2026 -> Dry air + glass (2 mm) + single barrier discharge
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_06_10_single_barrier_glass/"
+    
     #15/10/2026 -> Dry air + glass (2 mm) + single barrier discharge -> scan with small voltage steps
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"
+    
     #20/10/2026 -> Dry Ar + glass (2mm) + single barrier discharge, measurements at different Ar flows and without flow
-    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barries_glass/"
-    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barries_glass/"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barries_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barrier_glass/"
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass/"
     
+    #21/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge 1 mm air gap -> breakdown
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_21_10_single_barrier_old_bakelite/"
+    
+    #22/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_old_bakelite/"
+    
+    #22/10/2026 -> Dry Ar + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_22_10_500um_single_barrier_old_bakelite/"
+    
+    #23/10/2026 -> measured directly the capacitance of old and new Bakelite by placing the sheet in 
+    #between the two electrodes leaving no air gap
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_23_10_new_bakelite_capacitance/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_23_10_old_bakelite_capacitance/"
+    
+    #26/10/2026 -> measured directly the capacitance of glass by placing the sheet in 
+    #between the two electrodes leaving no air gap
+    #data ="/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_26_10_glass_capacitance/"
+    #26/10/2026 -> Dry air + new Bakelite (1.4 mm) + single barrier discharge + 500 um air gap
+    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_26_10_500um_single_barrier_new_bakelite/"
+    #26/10/2026 -> Humidified Ar + new Bakelite (1.4 mm) + single barrier discharge + 500 um air gap
+    #3 humidifications: ~10%, 20% and 30%
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/humid_Ar_2_slm_26_10_500um_single_barrier_new_bakelite/"
+
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_26_10_single_barrier_new_bakelite/"
     
     #Open files and save to df
     #data, timeShift, ampShift
@@ -159,7 +251,7 @@ def main():
     #Reduce the data from four periods to one to see if the oscillations in the QV plot are reduced
     reduceToOnePeriod = False
     start = 0.0025
-    end = 0.0051
+    end = 0.0050
 
     if reduceToOnePeriod:
         C1 = C1[(C1.index >= start) & (C1.index <= end)]
@@ -327,7 +419,7 @@ def main():
     axs.legend(l, labs, loc='upper left', fontsize = 8)
     axs.grid(linestyle = '--', color = 'lightgrey')
 
-    processCharge = True #If True -> charge and voltage across the gap are computed
+    processCharge = False #If True -> charge and voltage across the gap are computed
 
     if processCharge:
         #Calculate U_{g}(t) and Q(t) -> voltage across the gas gap and charge per cycle
@@ -337,6 +429,7 @@ def main():
         #Cs = 9.6e-6
         #Cd = 35.9e-6 #ideal dielectric capacitance (in uF)
         #Cd = 90e-6-12.27e-6  #dielectric capacitance from Q-V plot (in uF)
+        #For glass
         Cs = 10.4e-6 #C_stray = C_cell_meas(19.3 pF) - 3xC_spacer_calc(1.7 pF) - C_cell_theo(7.2 pF)
         Cd = 90e-6-Cs #Dielectric capacitance from Q-V plot (in uF) - C_stray
         Ccell = 7.2e-6 #Ideal cell capacitance (in uF) from calculation only with flat part of the electrode

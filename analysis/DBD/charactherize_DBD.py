@@ -86,7 +86,7 @@ def main():
     channels = ["C1","C2","F1","F2"]
 
     #gases used (to build path)
-    gas = "air"
+    gas = "ar" #air, ar
 
     #Path to files
     #30/09/2026 -> Dry air + glass (2 mm) + single barrier discharge, wrong avg settings on the scope
@@ -100,11 +100,16 @@ def main():
     #15/10/2026 -> Dry air + glass (2 mm) + single barrier discharge -> scan with small voltage steps
     #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"
     #20/10/2026 -> Dry Ar + glass (2mm) + single barrier discharge, measurements at different Ar flows and without flow
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barries_glass"
-    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass"
-    
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_2_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_10_slm_20_10_single_barrier_glass/"
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_no_gas_flow_single_barrier_glass/"
+    #21/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_21_10_single_barrier_bakelite/"
+    #22/10/2026 -> Dry air + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    #data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/"
+    #22/10/2026 -> Dry Ar + old bakelite (2mm) + single barrier discharge + 500 um air gap
+    data = "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_Ar_5_slm_22_10_500um_single_barrier_bakelite/"
     
     #Open voltages file and save to a list
     print("Opening voltages file")
@@ -112,6 +117,14 @@ def main():
 
     #Output dictionary
     outputDict = {}
+
+    #If gas different from air we want to extract the flow
+    flow = 0.
+    if "Ar" in data: #to add an or if we have different gases in the system
+        start = 'Ar_'
+        end = '_slm'
+        flow = data[data.find(start)+len(start):data.rfind(end)]
+        print(flow)
 
     #list for voltages
     voltages = []
@@ -131,18 +144,22 @@ def main():
             for ch in channels:
                 #Build file name by looping through N numbers (N is arbitrary)
                 #If the file is found, it is opened and saved to df, otherwise we break the loop
-                dataPath = ""
-                name = ""
+                dataPath = "" #to open csv file
+                name = "" #to write in output dictionary
 
                 if "down" in volt:
                     dataPath = data + ch + "-" + volt.replace("-down","") + "-" + gas + "-down-" + "0000" + str(i) + ".csv"
                     print("Before",dataPath)
                     name = volt.replace("-down","") + "-" + gas + "-down-" + "0000" + str(i)
+                elif "ar" in volt:
+                    dataPath = data + ch + "-" + volt + "-" + flow + "-slm-" + "0000" + str(i) + ".csv"
+                    name = volt + "-" + flow + "-slm-" + "0000" + str(i)
                 else:
                     dataPath = data + ch + "-" + volt + "-" + gas + "-" + "0000" + str(i) + ".csv"
                     name = volt + "-" + gas + "-" + "0000" + str(i)
                 
                 try:
+                    print(dataPath)
                     df = pd.read_csv(dataPath, delimiter = ',',index_col=0,skiprows=5)
                     df.columns = ["Amplitude"]
                     df.index.names = ["Time"]
@@ -180,7 +197,8 @@ def main():
                     F1["Amplitude"] = F1["Amplitude"]+50
 
                 #New capacitor also induces a small vertical offset on C1/F1 and also on C2/F2  
-                elif ampShift and data == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
+                elif ampShift and (data == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/"  
+                                   or data == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/"):
                     C1["Amplitude"] = C1["Amplitude"]+50
                     C2["Amplitude"] = C2["Amplitude"]-(0.0002941/2) #0.00044567/2
                     F1["Amplitude"] = F1["Amplitude"]+50
@@ -188,8 +206,12 @@ def main():
 
                 #For old data there is a small shift also on the time, which is not there for the new capacitor
                 if timeShift and data != "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_15_10_single_barrier_glass/":
-                    C2.index = C2.index + 1.003e-05
-                    F2.index = F2.index + 1.003e-05
+                    if data == "/Users/Luca/marieCurie/EcoRPCchem/data/DBD setup/dry_air_22_10_500um_single_barrier_bakelite/":
+                        C2.index = C2.index - 2.222e-05
+                        F2.index = F2.index - 2.222e-05
+                    else:
+                        C2.index = C2.index + 1.003e-05
+                        F2.index = F2.index + 1.003e-05
 
                 #########################################
                 # Create quadrilateral to find vertices #
