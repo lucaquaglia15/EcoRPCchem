@@ -152,7 +152,7 @@ def main():
     debug = False
 
     #If true -> normalization of counts to C peak (mainly for visual purposes)
-    normalizeToC = True
+    normalizeToC = False
 
     ##############################
     # Load energy emission lines #
@@ -477,7 +477,8 @@ def main():
     
     #Convert to string
     sampleName = str(sampleName)
-    #Replace / and spaces with _
+    
+    #Replace / and white spaces with _
     sampleName = sampleName.replace("/","_")
     sampleName = sampleName.replace(" ","_")
 
@@ -494,8 +495,6 @@ def main():
     #Save spectrum as png images if there is normalization to C peak
     elif save and normalizeToC == True:
         plt.savefig("../../plots/" + sampleName + "_normalized_counts_to_C.png",bbox_inches='tight',dpi=300)
-    
-    plt.show()
 
     #Save data to csv for later plotting
     cleanSpectrumPath = str(path).replace(".csv","_cleanSpectrum_df.csv")
@@ -508,15 +507,17 @@ def main():
     #Build a dict of dict to include element concentration with statistical error on area calculation
     concWithError = {
         'conc': concentrations,
-        'errors': concentration_errors
+        'errors': concentration_errors,
+        'integrals': totArea
     }
     
     path = str(path).replace(".csv",".json")
+    
     #Save element concentrations to a .json file in the csv folder of each sample
     with open(path,"w") as conc:
-        #json.dump(concentrations,conc)
-        #json.dump(concentration_errors,conc)
         json.dump(concWithError,conc,indent=4)
+
+    plt.show()
 
 if __name__ == "__main__":
     main()
