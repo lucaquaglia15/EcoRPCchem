@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="tiny" xmlns:svg="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="0 0 2970 2100" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:cc="http://creativecommons.org/ns#" width="297mm" height="210mm" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="1.2" xmlns="http://www.w3.org/2000/svg" xmlns:freecad="https://www.freecad.org/wiki/index.php?title=Svg_Namespace">
+ <title>FreeCAD SVG Export</title>
+ <desc>Drawing page: Page exported from FreeCAD document: spacers</desc>
+ <defs/>
+ <g inkscape:label="TechDraw" id="Page" inkscape:groupmode="layer">
+  <g style="stroke: none;" transform="scale(10.000000, 10.000000)" id="A4_Landscape_ISO5457_minimal.svg">
+   <title id="title">Drawing sheet ISO 5457 - A4T - Minimal</title>
+   <metadata id="metadata">
+    <rdf:RDF>
+     <cc:Work rdf:about="">
+      <cc:license rdf:resource="http://creativecommons.org/publicdomain/zero/1.0/"/>
+      <dc:title>Drawing sheet ISO 5457 - A4T - Minimal</dc:title>
+      <dc:creator>
+       <cc:Agent>
+        <dc:title>Benjamin May</dc:title>
+       </cc:Agent>
+      </dc:creator>
+     </cc:Work>
+     <cc:License rdf:about="http://creativecommons.org/publicdomain/zero/1.0/">
+      <cc:permits rdf:resource="http://creativecommons.org/ns#Reproduction"/>
+      <cc:permits rdf:resource="http://creativecommons.org/ns#Distribution"/>
+      <cc:permits rdf:resource="http://creativecommons.org/ns#DerivativeWorks"/>
+     </cc:License>
+    </rdf:RDF>
+   </metadata>
+   <rect style="fill:none;stroke:#000000;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round" x="20" y="10" id="drawing_space_frame" width="267" height="190"/>
+   <g style="fill:none;stroke:#000000;stroke-width:0.7;stroke-linecap:round" id="centring_marks">
+    <path d="m 148.5,5 v 10" id="top_centering"/>
+    <path d="m 292,105 h -10" id="right_centering"/>
+    <path d="m 148.5,205 v -6" id="bottom_centering"/>
+    <path d="m 15,105 h 10" id="left_centering"/>
+   </g>
+   <g id="grid_reference_system">
+    <g style="fill:none;stroke:#000000;stroke-width:0.35;stroke-linecap:round;stroke-linejoin:round" id="grid_reference_borders">
+     <rect x="15" y="5" id="grid_reference_border" width="277" height="200"/>
+     <path d="m 48.5,5 v 5" id="upper_border_1"/>
+     <path d="m 98.5,5 v 5" id="upper_border_2"/>
+     <path d="m 198.5,5 v 5" id="upper_border_4"/>
+     <path d="m 248.5,5 v 5" id="upper_border_5"/>
+     <path d="m 292,55 h -5" id="right_border_1"/>
+     <path d="m 292,155 h -5" id="right_border_3"/>
+     <path d="m 48.5,205 v -5" id="lower_border_1"/>
+     <path d="m 98.5,205 v -5" id="lower_border_2"/>
+     <path d="m 198.5,205 v -5" id="lower_border_4"/>
+     <path d="m 248.5,205 v -5" id="lower_border_5"/>
+     <path d="m 15,55 h 5" id="left_border_1"/>
+     <path d="m 15,155 h 5" id="left_border_3"/>
+    </g>
+    <g style="font-size:3.5px;font-family:osifont;text-align:center;text-anchor:middle;fill:#000000;stroke:none" id="grid_reference_markers">
+     <text x="23.5" y="8.8" id="upper_marker_1">1</text>
+     <text x="73.5" y="8.8" id="upper_marker_2">2</text>
+     <text x="123.5" y="8.8" id="upper_marker_3">3</text>
+     <text x="173.5" y="8.8" id="upper_marker_4">4</text>
+     <text x="223.5" y="8.8" id="upper_marker_5">5</text>
+     <text x="273.5" y="8.8" id="upper_marker_6">6</text>
+     <text x="289.5" y="31.3" id="right_marker_1">A</text>
+     <text x="289.5" y="81.3" id="right_marker_2">B</text>
+     <text x="289.5" y="131.3" id="right_marker_3">C</text>
+     <text x="289.5" y="181.3" id="right_marker_4">D</text>
+     <text x="273.5" y="203.8" id="lower_marker_6">A4</text>
+    </g>
+   </g>
+   <g style="fill:#000000;stroke:none" id="trimming_marks">
+    <path d="m 0,0 h 10 v 5 h -5 v 5 h -5 z" id="top_left_trimming"/>
+    <path d="m 297,0 h -10 v 5 h 5 v 5 h 5 z" id="top_right_trimming"/>
+    <path d="m 297,210 h -10 v -5 h 5 v -5 h 5 z" id="bottom_right_trimming"/>
+    <path d="m 0,210 h 10 v -5 h -5 v -5 h -5 z" id="bottom_left_trimming"/>
+   </g>
+   <!-- Title block -->
+   <g style="fill:none;stroke:#000000;stroke-width:0.35;stroke-linecap:round;stroke-linejoin:round" id="title_block_borders">
+    <rect style="stroke-width:0.7" x="107" y="164" id="title_block_frame" width="180" height="36"/>
+    <rect x="247" y="164" id="legal_owner_border" width="40" height="24"/>
+    <rect x="107" y="188" id="identification_number_border" width="80" height="12"/>
+    <rect x="247" y="188" id="revision_index_border" width="20" height="12"/>
+    <rect x="207" y="188" id="date_of_issue_border" width="40" height="12"/>
+    <rect x="267" y="188" id="sheet_number_border" width="20" height="12"/>
+    <rect x="187" y="188" id="language_code_border" width="20" height="12"/>
+    <rect x="107" y="164" id="title_border" width="80" height="12"/>
+    <rect x="187" y="176" id="approval_person_border" width="60" height="12"/>
+    <rect x="187" y="164" id="creator_border" width="60" height="12"/>
+    <rect x="107" y="176" id="document_type_border" width="80" height="12"/>
+   </g>
+   <g style="font-size:3.5px;font-family:osifont;text-anchor:start;fill:#000000;stroke:none" id="title_block_labels">
+    <text x="247.5" y="167.6" id="legal_owner label">Owner:</text>
+    <text x="107.5" y="191.6" id="identification_number_label">Drawing number:</text>
+    <text x="247.5" y="191.6" id="revision_index_label">Revision:</text>
+    <text x="207.5" y="191.6" id="date_of_issue_label">Issue date:</text>
+    <text x="267.5" y="191.6" id="sheet_number_label">Sheet:</text>
+    <text x="187.5" y="191.6" id="language_code_label">Language:</text>
+    <text x="107.5" y="167.6" id="title_label">Title:</text>
+    <text x="187.5" y="179.6" id="approval_person_label">Approved by:</text>
+    <text x="187.5" y="167.6" id="creator_label">Created by:</text>
+    <text x="107.5" y="179.6" id="document_type_label">Document type:</text>
+    <text x="227.5" y="155.6" id="sheet_scale_label">Scale:</text>
+    <text x="187.5" y="155.6" id="general_tolerances_label">General tolerances:</text>
+    <text x="107.5" y="155.6" id="part_material_label">Part Material:</text>
+   </g>
+   <g style="font-size:5px;font-family:osifont;text-anchor:start;fill:#000000;stroke:none" id="title_block_data_fields">
+    <text style="font-size:3.5px;text-align:center;text-anchor:middle" x="267" freecad:editable="legal_owner_1" freecad:autofill="organization" y="173.1" id="legal_owner_1_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text style="font-size:3.5px;text-align:center;text-anchor:middle" x="267" freecad:editable="legal_owner_2" y="177.1" id="legal_owner_2_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text style="font-size:3.5px;text-align:center;text-anchor:middle" x="267" freecad:editable="legal_owner_3" y="181.1" id="legal_owner_3_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text style="font-size:3.5px;text-align:center;text-anchor:middle" x="267" freecad:editable="legal_owner_4" y="185.1" id="legal_owner_4_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text x="108" freecad:editable="identification_number" y="197.2" id="identification_number_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text style="text-align:center;text-anchor:middle" x="257" freecad:editable="revision_index" y="197.2" id="revision_index_data_field">
+     <tspan xml:space="preserve">AAA</tspan>
+    </text>
+    <text x="208" freecad:editable="date_of_issue" freecad:autofill="date" y="197.2" id="date_of_issue_data_field">
+     <tspan xml:space="preserve">23/10/2026</tspan>
+    </text>
+    <text style="text-align:center;text-anchor:middle" x="277" freecad:editable="sheet_number" freecad:autofill="sheet" y="197.2" id="sheet_number_data_field">
+     <tspan xml:space="preserve">1 / 1</tspan>
+    </text>
+    <text style="text-align:center;text-anchor:middle" x="197" freecad:editable="language_code" y="197.2" id="language_code_data_field">
+     <tspan xml:space="preserve">EN</tspan>
+    </text>
+    <text x="108" freecad:editable="title" freecad:autofill="title" y="173.2" id="title_data_field">
+     <tspan xml:space="preserve">Spacers</tspan>
+    </text>
+    <text x="188" freecad:editable="approval_person" y="185.2" id="approval_person_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text x="188" freecad:editable="creator" freecad:autofill="author" y="173.2" id="creator_data_field">
+     <tspan xml:space="preserve">L. Quaglia</tspan>
+    </text>
+    <text x="108" freecad:editable="document_type" y="185.2" id="document_type_data_field">
+     <tspan xml:space="preserve"/>
+    </text>
+    <text style="text-align:center;text-anchor:middle" x="237" freecad:editable="scale" freecad:autofill="scale" y="161.2" id="sheet_scale_data_field">
+     <tspan xml:space="preserve">3 : 1</tspan>
+    </text>
+    <text x="188" freecad:editable="general_tolerances" y="161.2" id="general_tolerances_data_field">
+     <tspan xml:space="preserve">ISO 2768-m</tspan>
+    </text>
+    <text x="108" freecad:editable="part_material" y="161.2" id="part_material_data_field">
+     <tspan xml:space="preserve">Peek</tspan>
+    </text>
+   </g>
+   <g style="fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round" id="extras_outlines">
+    <path d="m 266,147 -10,2.5 v 5 l 10,2.5 z" id="first_angle_trapezoid"/>
+    <circle r="2.5" id="first_angle_inner circle" cx="273" cy="152"/>
+    <circle r="5" id="first_angle_outer circle" cx="273" cy="152"/>
+   </g>
+   <g style="fill:none;stroke:#000000;stroke-width:0.25;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6, 0.75, 0.125, 0.75" id="extras_centre_lines">
+    <path d="m 255,152 h 24" style="stroke-dashoffset:0.25" id="first_angle_horizontal"/>
+    <path d="m 273,158 v -12" style="stroke-dashoffset:4.625" id="first_angle_vertical"/>
+   </g>
+  </g>
+  <g fill="none" stroke="black" stroke-linejoin="bevel" fill-rule="evenodd" stroke-linecap="square" id="DrawingContent" stroke-width="1">
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <rect x="0" y="0" width="0" height="0"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,2015.77,524.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">Top view</text>
+   </g>
+   <g fill="#f1f3f5" font-size="45.8611" font-weight="400" stroke="none" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" fill-opacity="1">
+    <path d="M150,-30 L150,30 L-150,30 L-150,-30 L150,-30" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M-150,-30 L150,-30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M150,-30 L150,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M150,30 L-150,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M-150,30 L-150,-30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1994.91,223.532)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">10</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5">
+    <path d="M-220,-137.7 L220,-137.7 M150,-30 L150,-165.7 M-150,-30 L-150,-165.7" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2292.33,350.532)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L35,5.83333 L35,-5.83333 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1992.33,350.532)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L-35,-5.83333 L-35,5.83333 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(0,-1,1,0,2334.94,633.163)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">2</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2142.33,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5">
+    <path d="M319.618,148.431 L319.618,-100 M150,-30 L347.618,-30 M150,30 L347.618,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2461.94,458.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L5.83333,-35 L-5.83333,-35 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,2461.94,518.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L-5.83333,35 L5.83333,35 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1681.57,524.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">Front view</text>
+   </g>
+   <g fill="#f1f3f5" font-size="45.8611" font-weight="400" stroke="none" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" fill-opacity="1">
+    <path d="M-7.5,-30 L7.5,-30 L7.5,30 L-7.5,30 L-7.5,-30" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M-7.5,-30 L7.5,-30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M-7.5,30 L7.5,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M-7.5,-30 L-7.5,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="7">
+    <path d="M7.5,-30 L7.5,30" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1679.7,241.516)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">0,5</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1834.83,488.232)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5">
+    <path d="M-158.627,-119.716 L77.5,-119.716 M7.5,-30 L7.5,-147.716 M-7.5,-30 L-7.5,-147.716" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1842.33,368.516)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L35,5.83333 L35,-5.83333 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="#000000" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="round" transform="matrix(1,0,0,1,1827.33,368.516)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="3.5" fill-opacity="1">
+    <path d="M0,0 L-35,-5.83333 L-35,5.83333 L0,0" fill-rule="evenodd" vector-effect="none"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,2104.38,732.282)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">Rectangular spacer</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#ffffff" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,2104.38,732.282)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="0.847059" stroke-width="1">
+    <text fill="#ffffff" font-size="45.8611" font-weight="400" stroke="none" xml:space="preserve" x="549" font-family=".AppleSystemUIFont" font-style="normal" y="92.2188" fill-opacity="0.847059"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1012.32,868.38)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">Rectangular spacers x12</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#ffffff" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1012.32,868.38)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="0.847059" stroke-width="1">
+    <text fill="#ffffff" font-size="45.8611" font-weight="400" stroke="none" xml:space="preserve" x="694.547" font-family=".AppleSystemUIFont" font-style="normal" y="92.2188" fill-opacity="0.847059"/>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#000000" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1025.51,1155.06)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="1" stroke-width="1">
+    <text fill="#000000" font-size="67" font-weight="400" stroke="none" xml:space="preserve" x="4" font-family="osifont" font-style="normal" y="92.2188" fill-opacity="1">All spacers to be manufactured out of Peek</text>
+   </g>
+   <g fill="none" font-size="45.8611" font-weight="400" stroke="#ffffff" stroke-linejoin="bevel" stroke-linecap="square" transform="matrix(1,0,0,1,1025.51,1155.06)" font-family=".AppleSystemUIFont" font-style="normal" stroke-opacity="0.847059" stroke-width="1">
+    <text fill="#ffffff" font-size="45.8611" font-weight="400" stroke="none" xml:space="preserve" x="1293.64" font-family=".AppleSystemUIFont" font-style="normal" y="92.2188" fill-opacity="0.847059"/>
+   </g>
+  </g>
+ </g>
+</svg>
