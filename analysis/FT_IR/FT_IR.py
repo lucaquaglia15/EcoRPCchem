@@ -86,13 +86,17 @@ def main():
     #Sample #2, #3 and #4 
     fig, ax = plt.subplots(figsize=(10,6))
 
+    #Sample 1
+    ax.plot(df_FTIR_1.index,df_FTIR_1['counts'],linestyle="-",color="red",label="Sample 1")
     #Sample 2
     #ax.plot(df_FTIR_2.index,df_FTIR_2['counts'],linestyle="-",color="green",label='Sample 2 = large defect GND')
     #Sample 3
     ax.plot(df_FTIR_3.index,df_FTIR_3['counts'],linestyle="-",color="blue",label='Sample 3 = new polymerized linseed oil')
-    ax.scatter(peak_data3["wavelength"], peak_data3["counts"],color="red", label="Sample 3 peaks", zorder=3,s=5)
+    #ax.scatter(peak_data3["wavelength"], peak_data3["counts"],color="red", label="Sample 3 peaks", zorder=3,s=5)
     #Sample 4
     ax.plot(df_FTIR_4.index,df_FTIR_4['counts'],linestyle="-",color="orange",label='Sample 4 = aged polymerized linseed oil')
+    #Sample 5
+    #ax.plot(df_FTIR_5.index,df_FTIR_5['counts'],linestyle="-",color="red",label='Sample 5 = new Bakelite')
 
     ax.legend(loc='upper left')
     ax.set_yscale('log')
@@ -107,9 +111,9 @@ def main():
     #Sample #1, #5 
     fig, ax = plt.subplots(figsize=(10,6))
     #Sample #1
-    ax.plot(df_FTIR_1.index,df_FTIR_1['counts'],linestyle="-",color="red",label='Sample 1')
+    ax.plot(df_FTIR_1.index,df_FTIR_1['counts'],linestyle="-",color="blue",label='Sample 1')
     #Sample #5
-    ax.plot(df_FTIR_5.index,df_FTIR_5['counts'],linestyle="-",color="blue",label='Sample 5')
+    ax.plot(df_FTIR_5.index,df_FTIR_5['counts'],linestyle="-",color="red",label='Sample 5')
 
     ax.legend(loc='upper left')
     ax.set_yscale('log')
