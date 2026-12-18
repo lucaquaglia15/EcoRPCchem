@@ -13,7 +13,6 @@ def main():
 
     df_p1 = pd.read_csv(p1, index_col=0)
     df_p2 = pd.read_csv(p2, index_col=0)
-    # print(df_p1)
 
     #Broken y axis
     fig, (ax_top, ax_bot) = plt.subplots(
@@ -70,20 +69,61 @@ def main():
 
     plt.show()
 
-    """
+    #Normalize counts to C. In this simple case C has the most counts before and after so I can just divide by the max counts
     df_p1_copy = df_p1.copy()
     df_p2_copy = df_p2.copy()
 
     df_p1_copy.Counts = df_p1_copy.Counts/df_p1_copy['Counts'].max()
     df_p2_copy.Counts = df_p2_copy.Counts/df_p2_copy['Counts'].max()
 
-    fig, ax = plt.subplots()
-    ax.plot(df_p1_copy.index,df_p1_copy.Counts,color="blue",label="Before")
-    ax.plot(df_p2_copy.index,df_p2_copy.Counts,color="red",alpha=0.5,label="After")
-    ax.set_xlim(0,7)
-            
+    #Broken y axis
+    fig, (ax_top, ax_bot) = plt.subplots(2,1,sharex=True,gridspec_kw={'height_ratios': [1,3],'hspace': 0.05})
+        
+    for ax in (ax_top, ax_bot):
+        ax.plot(df_p1_copy.index,df_p1_copy.Counts,color="blue",label="Before exposure")
+        ax.plot(df_p2_copy.index,df_p2_copy.Counts,color="red",alpha=0.8,linestyle='--',label="After exposure")
+        ax.grid(True,'both',alpha=0.4)
+    
+    ax_bot.set_ylim(0,0.12)
+    ax_top.set_ylim(0.5,1.3)
+    ax_top.spines["bottom"].set_visible(False)
+    ax_bot.spines["top"].set_visible(False)
+    ax_top.tick_params(bottom=False)
+    ax_top.tick_params(labelbottom=False)
+        
+    #Create y axis line break
+    d = .5
+    kwargs = dict(
+        marker=[(-1, -d), (1, d)],
+        markersize=12,
+        linestyle="none",
+        color="k",
+        mec="k",
+        mew=1,
+        clip_on=False,
+    )
+    
+    ax_top.plot([0, 1], [0, 0], transform=ax_top.transAxes, **kwargs)
+    ax_bot.plot([0, 1], [1, 1], transform=ax_bot.transAxes, **kwargs)
+    
+    #Set labels
+    ax_bot.set_xlabel("Energy (keV)")
+    ax_bot.set_ylabel("Counts")
+    plt.xlim(0,8)
+    ax_top.legend()
+    #Write element names, hardcoded to make it easier since anyway this is only to show one or two examples
+    ax_top.text(0.26, 1.1, "C", color="black", fontsize=10, ha='center', va='bottom')
+    ax_top.text(0.51, 0.9, "O", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.7, 0.04, "Fe", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(1.04, 0.03, "Na", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(6.4, 0.02, "Fe", color="black", fontsize=10, ha='center', va='bottom')
+
+    save = True
+    if save:
+            plt.savefig("../../plots/comparison_S1_B1_S1_B3_beforeAfterExposure_normalized.pdf",bbox_inches='tight',dpi=300)
+
+
     plt.show()
-    """
 
     #Aged RPC at GIF++ (HV electrode) and virgin bakelite of same production
 
@@ -151,6 +191,44 @@ def main():
 
     plt.show()
 
+    #Same as before but with normalized counts to C. In this case, after the exposure, the counts in F are the highest
+    #so I cannot simply get the maximum counts of the spectrum because before it's C and then F so I get the maximum 
+    #in the range 0 to 0.5 where the C peak is
+    df_p3_copy = df_p3.copy()
+    df_p4_copy = df_p4.copy()
+    
+    subset_p3 = df_p3_copy.loc[0:0.5]
+    subset_p4 = df_p4_copy.loc[0:0.5]
+    max_index_p3 = subset_p3.iloc[:, 0].idxmax()
+    max_p3 = df_p3_copy.loc[max_index_p3].iloc[0] 
+    max_index_p4 = subset_p4.iloc[:, 0].idxmax()
+    max_p4 = df_p4_copy.loc[max_index_p4].iloc[0] 
+
+    df_p3_copy.Counts = df_p3_copy.Counts/max_p3
+    df_p4_copy.Counts = df_p4_copy.Counts/max_p4
+
+    fig, ax = plt.subplots()
+    ax.plot(df_p3_copy.index,df_p3_copy.Counts,color="blue",label="Virgin Bakelite")
+    ax.plot(df_p4_copy.index,df_p4_copy.Counts,color="red",alpha=0.8,linestyle='--',label="HV electrode after GIF++ aging")
+    ax.grid(True,'both',alpha=0.4)
+    ax.set_xlabel("Energy (keV)")
+    ax.set_ylabel("Counts")
+    ax.set_xlim(0,4)
+    ax.set_ylim(0,1.2)
+    plt.text(0.26, 1.05, "C", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.38, 0.7, "N", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.51, 0.6, "O", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.7, 0.7, "F", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(1.04, 0.015, "Na", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(2.3, 0.15, "S", color="black", fontsize=10, ha='center', va='bottom')
+
+    save = False
+    if save:
+            plt.savefig("../../plots/comparison_S8_B1_S6_B6_beforeAfterExposure_normalized.pdf",bbox_inches='tight',dpi=300)
+
+    plt.show()
+    
+
     #Aged RPC at GIF++ (HV electrode) and virgin bakelite of same production
     
     p5 = Path("~/marieCurie/EcoRPCchem/data/bakelite/S8/S8_B1/csv_spectra_S8_B1/Area 7 10 kV/Full Area 1_1_cleanSpectrum_df.csv").expanduser() #input file path
@@ -214,6 +292,43 @@ def main():
     save = True
     if save:
             plt.savefig("../../plots/comparison_S8_B1_S6_B6_beforeAfterExposure_NaRichArea.pdf",bbox_inches='tight',dpi=300)
+
+    plt.show()
+
+    #Same as before but with normalized counts to C. In this case, after the exposure, the counts in F are the highest
+    #so I cannot simply get the maximum counts of the spectrum because before it's C and then F so I get the maximum 
+    #in the range 0 to 0.5 where the C peak is
+    df_p5_copy = df_p5.copy()
+    df_p6_copy = df_p6.copy()
+    
+    subset_p5 = df_p5_copy.loc[0:0.5]
+    subset_p6 = df_p6_copy.loc[0:0.5]
+    max_index_p5 = subset_p5.iloc[:, 0].idxmax()
+    max_p5 = df_p5_copy.loc[max_index_p5].iloc[0] 
+    max_index_p6 = subset_p6.iloc[:, 0].idxmax()
+    max_p6 = df_p6_copy.loc[max_index_p6].iloc[0] 
+
+    df_p5_copy.Counts = df_p5_copy.Counts/max_p5
+    df_p6_copy.Counts = df_p6_copy.Counts/max_p6
+
+    fig, ax = plt.subplots()
+    ax.plot(df_p5_copy.index,df_p5_copy.Counts,color="blue",label="Virgin Bakelite")
+    ax.plot(df_p6_copy.index,df_p6_copy.Counts,color="red",alpha=0.8,linestyle='--',label="HV electrode after GIF++ aging")
+    ax.grid(True,'both',alpha=0.4)
+    ax.set_xlabel("Energy (keV)")
+    ax.set_ylabel("Counts")
+    ax.set_xlim(0,4)
+    #ax.set_ylim(0,1.5)
+    plt.text(0.26, 1.05, "C", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.38, 0.4, "N", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.51, 0.5, "O", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(0.7, 2.35, "F", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(1.04, 0.9, "Na", color="black", fontsize=10, ha='center', va='bottom')
+    plt.text(2.3, 0.15, "S", color="black", fontsize=10, ha='center', va='bottom')
+
+    save = True
+    if save:
+            plt.savefig("../../plots/comparison_S8_B1_S6_B6_beforeAfterExposure_NaRichArea_normalized.pdf",bbox_inches='tight',dpi=300)
 
     plt.show()
 

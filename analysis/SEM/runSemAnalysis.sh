@@ -1,8 +1,8 @@
 #!/bin/bash
 
-slab="S7"                   #Slab name
-sample="B0"                  #Sample name
-area="1"                     #Area of the sample  
+slab="S4"                   #Slab name
+sample="B2"                  #Sample name
+area="4"                     #Area of the sample  
 type="Full Area"            #Type of area
 #type="EDS Spot"             #Type of area
 #type="Selected Area"         #Type of area
